@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Digital Tapestry</title>
+  <style>
+    :root{
+      --pink:#141313;
+      --transparent:#2e7d32;
+      --bgNeutral:#fdf6ec;
+    }
+
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      background:
+        linear-gradient(-45deg, var(--bgNeutral), var(--orange), var(--green), #ffe0b2);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      overflow: hidden;
+    }
+  
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background: url('OIP.jpg') center/cover no-repeat;
+      opacity: 0.18; 
+      filter: saturate(1.2) contrast(1.1);
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+ 
+    .circuit-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .circuit-bg line {
+      stroke: var(--green);
+      stroke-width: 2;
+      opacity: 0.5;
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { stroke: var(--green); opacity: 0.3; }
+      to   { stroke: var(--orange); opacity: 0.9; }
+    }
+
+    /
+    .poem-container {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid var(--orange);
+      border-radius: 12px;
+      padding: 28px 28px 20px;
+      max-width: 760px;
+      box-shadow: 0 0 20px var(--green), 0 0 40px var(--orange);
+    }
+    .chip-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .chip {
+      width: 140px;
+      height: 140px;
+      background: url('UvTNfxdLxJemri2sAnri6.jpeg') center/cover no-repeat;
+      border-radius: 12px;
+      box-shadow: 0 0 20px var(--orange), 0 0 40px var(--green);
+      animation: chipPulse 4s ease-in-out infinite;
+    }
+    @keyframes chipPulse {
+      0%   { transform: scale(1); box-shadow: 0 0 16px var(--orange), 0 0 28px var(--green); }
+      50%  { transform: scale(1.03); box-shadow: 0 0 26px var(--orange), 0 0 48px var(--green); }
+      100% { transform: scale(1); box-shadow: 0 0 16px var(--orange), 0 0 28px var(--green); }
+    }
+
+    .poem-container h1 {
+      color: var(--green);
+      text-align: center;
+      margin: 6px 0 14px;
+      font-size: 1.8rem;
+    }
+
+    .poem {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+      white-space: pre-line;
+      border-right: 2px solid var(--orange); /* cursor effect */
+      overflow: hidden;
+      width: 0;
+      animation: typing 12s steps(80, end) forwards, blink 0.7s infinite;
+    }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { 50% { border-color: transparent } }
+
+    .restart-btn {
+      display: block;
+      margin: 16px auto 0;
+      padding: 10px 20px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .restart-btn:hover { background: #d6c5b9; }
+  </style>
+</head>
+<body>
+ 
+  <div class="bg-image"></div>
+
+  
+  <svg class="circuit-bg">
+    <line x1="10%" y1="10%" x2="50%" y2="50%" />
+    <line x1="90%" y1="10%" x2="50%" y2="50%" />
+    <line x1="10%" y1="90%" x2="50%" y2="50%" />
+    <line x1="90%" y1="90%" x2="50%" y2="50%" />
+    <line x1="50%" y1="0%" x2="50%" y2="50%" />
+    <line x1="0%" y1="50%" x2="50%" y2="50%" />
+    <line x1="100%" y1="50%" x2="50%" y2="50%" />
+    <line x1="50%" y1="100%" x2="50%" y2="50%" />
+  </svg>
+
+  <div class="poem-container">
+    <div class="chip-wrap">
+      <div class="chip" aria-label="Microchip image"></div>
+    </div>
+
+    <h1>🌐 The Digital Tapestry</h1>
+    <div class="poem" id="poem">
+Threads of code, woven tight,
+patterns shimmer in electric light.
+From silicon roots the branches grow,
+data rivers endlessly flow.
+
+We speak in clicks, in taps, in signs,
+AI listens between the lines.
+It learns our habits, our subtle tone,
+yet reminds us—we are not alone.
+
+Tech is a loom, weaving tomorrow,
+a fabric of hope, of joy, of sorrow.
+Each pixel a stitch, each byte a song,
+a tapestry where we all belong.
+    </div>
+    <button class="restart-btn" onclick="restartTyping()">Restart Typing</button>
+  </div>
+
+  <script>
+    function restartTyping() {
+      const poem = document.getElementById("poem");
+      poem.style.animation = "none";
+      void poem.offsetWidth; 
+      poem.style.animation = "typing 12s steps(80, end) forwards, blink 0.7s infinite";
+    }
+  </script>
+</body>
+</html>
